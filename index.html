@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#991C12">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>Măm! · Học HTML & CSS</title>
 <style>* {box-sizing:border-box}
 :root{--ink:#232529;--muted:#737579;--line:#e6e5e2;--red:#b33020;--pale:#fcece7;--paper:#f8f8f6;--code:#191d27;--mono:Consolas,"Liberation Mono",monospace;--gap:18px}
@@ -402,6 +402,102 @@ dialog#theory{width:min(1080px,95vw);height:min(88dvh,850px);max-height:92dvh}
   .brand span,.brand i{display:none}
   .explain-tabs button{font-size:10.5px;padding:0 6px}
 }
+/* === GIAO DIỆN TỐI (DARK MODE) === */
+html.dark{color-scheme:dark;--ink:#edf1f8;--muted:#9aa5ba;--line:#282f40;--red:#ff7e66;--pale:#311f22;--paper:#0f1219}
+html.dark body{background:var(--paper);color:var(--ink)}
+html.dark button:hover{background:#232a3a}
+html.dark .outline{background:#1b202d;border-color:#2e364a;color:#dce3f2;box-shadow:none}
+html.dark .outline:hover{background:#242b3c;border-color:#3d4760}
+html.dark .primary{background:#b83123;color:#fff}
+html.dark .primary:hover{background:#cf3a2a}
+html.dark .icon{color:#a8b3c9}
+html.dark .top,html.dark aside,html.dark .preview,html.dark dialog{background:#161a24;border-color:var(--line)}
+html.dark .editor{border:1px solid #282f40}
+html.dark .brand img{filter:brightness(1.18) saturate(1.1)}
+html.dark #people button{color:#9ca7bc}
+html.dark #people button:hover{background:#1c212e}
+html.dark #people button[aria-pressed=true]{color:#ff846b}
+html.dark .avatar{background:#3c2323;color:#ff9b87}
+html.dark .m1{background:#1f2e4a;color:#8bb8ff}
+html.dark .m2{background:#1a362d;color:#6fe0b4}
+html.dark .m3{background:#2f2544;color:#c7a8ff}
+html.dark #theoryBtn{background:#2d1e21;border-color:#5b3432;color:#ff9782}
+html.dark #theoryBtn:hover{background:#3b262a;border-color:#77413e}
+html.dark #themeBtn{color:#ffd479;border-color:#443b2a;background:#24211a}
+html.dark #themeBtn:hover{background:#302b21}
+html.dark #total{background:#222838;color:#a8b3c8}
+html.dark .unit{color:#b6c0d4}
+html.dark .unit span{color:#77839c}
+html.dark .unit:hover{background:#1e2433}
+html.dark .unit[aria-current=true]{background:#311f22;color:#ff947d}
+html.dark .unit[aria-current=true] span{color:#ff7e66}
+html.dark .group svg:first-child{color:#ff8970}
+html.dark #filename{background:#1c2230;border-color:#2d364a;color:#b8c3d9}
+html.dark #filename:hover{background:#252c3e}
+html.dark #description{color:#b4bfd4}
+html.dark code{color:#ff9c84;background:#2a2026}
+html.dark .desk-splitter::after{background:#313a4e}
+html.dark .desk-splitter:hover::after,html.dark .desk-splitter.dragging::after{background:#ff7e66}
+html.dark .preview .bar{background:#181d29;border-color:var(--line)}
+html.dark .preview .subbar{background:#131722;border-color:var(--line);color:#9aa5ba}
+html.dark .dot{background:#34c47c;box-shadow:0 0 0 4px #173829}
+html.dark .devices{background:#222838}
+html.dark .devices .icon[aria-pressed=true]{background:#313a50;color:#fff;box-shadow:none}
+html.dark #inspect{color:#c0cae0}
+html.dark #inspect:hover{background:#212839;color:#fff}
+html.dark #inspect[aria-pressed=true]{background:#1a3054;color:#82b8ff;border-color:#4b89ec;box-shadow:0 0 0 2px #1a305488}
+html.dark #inspect[aria-pressed=true] svg{color:#82b8ff}
+html.dark #selected{color:#82b8ff}
+html.dark .canvas{background:#0b0e14}
+html.dark .mob-switch{background:#1a1f2c}
+html.dark .mob-switch button{color:#9ca7bc}
+html.dark .mob-switch button[aria-pressed=true]{background:#293145;color:#ff9078;box-shadow:none}
+html.dark dialog{color:var(--ink);border:1px solid #2c3549;box-shadow:0 18px 65px #00000080}
+html.dark dialog::backdrop{background:#05070db3}
+html.dark .filter,html.dark .theory-search{background:#1c2230;border-color:#2e374b;color:#9aa5ba}
+html.dark .filter input,html.dark .theory-search input{background:none;color:#edf1f8}
+html.dark .filters button{color:#9ea8bc}
+html.dark .filters button[aria-pressed=true]{background:#311f22;color:#ff8f78}
+html.dark #results h3{color:#8b96ad}
+html.dark #results small{color:#8f9ab0}
+html.dark .prose{color:#b8c3d8}
+html.dark .prose h3{color:#edf1f8}
+html.dark .prose dl{background:#1c212e}
+html.dark .theory-nav{background:#12161f;border-color:var(--line)}
+html.dark .theory-cat{color:#7f8aa3}
+html.dark .theory-nav button{color:#b6c0d4}
+html.dark .theory-nav button:hover{background:#1d2332}
+html.dark .theory-nav button[aria-current=true]{background:#311f22;color:#ff947d}
+html.dark .theory-content{color:#c6d0e3}
+html.dark .th-banner p{color:#9ba6bc}
+html.dark .th-tag{background:#311f22;color:#ff927a}
+html.dark .th-tag.css{background:#1a2e4d;color:#82b8ff}
+html.dark .th-card{background:#1b202d;border-color:#2a3245}
+html.dark .th-card h4{color:#f1f5fc}
+html.dark .th-table th{background:#222838;color:#e5ebf7}
+html.dark .th-table th,html.dark .th-table td{border-color:#2a3245}
+html.dark .th-tip{background:#292216;border-color:#544120;border-left-color:#e5972d;color:#ebd1a3}
+html.dark .th-tip strong{color:#ffc466}
+html.dark .th-jump{background:#311f22;border-color:#613633;color:#ff947d}
+html.dark .th-jump:hover{background:#b83123;border-color:#b83123;color:#fff}
+html.dark .th-demo{background:#131722;border-color:#2d364a}
+html.dark .flex-demo,html.dark .grid-demo,html.dark .spec-row{background:#1a202d;border-color:#2c3549;color:#d6def0}
+html.dark .flex-demo span{background:#311f22;border-color:#613633;color:#ff9882}
+html.dark .grid-demo span{background:#1a2d4c;border-color:#305285;color:#8cc0ff}
+html.dark .bm-margin{background:#362717;border-color:#a86b24;color:#ffd096}
+html.dark .bm-border{background:#3b2020;border-color:#e05a46;color:#ffaba0}
+html.dark .bm-padding{background:#183328;border-color:#33996b;color:#8ae6bc}
+html.dark .bm-content{background:#1b2d4f;border-color:#4b89ec;color:#9cc7ff}
+html.dark #notice{background:#2a3245;color:#fff;border:1px solid #3c4761}
+html.dark ::-webkit-scrollbar-thumb{background-color:#394257}
+html.dark *{scrollbar-color:#394257 transparent}
+@media(max-width:760px){
+  html.dark #people{border-top-color:#232a3a}
+  html.dark .theory-nav button{background:#1a202d;border-color:#2b3346}
+  html.dark .theory-nav button[aria-current=true]{background:#311f22;border-color:#613633}
+  #themeBtn{width:32px;height:32px;padding:0}
+  #themeBtn span{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -409,6 +505,7 @@ dialog#theory{width:min(1080px,95vw);height:min(88dvh,850px);max-height:92dvh}
   <div class="brand"><img id="logo" alt="Măm!"><i></i><span>Học HTML &amp; CSS</span></div>
   <nav id="people" aria-label="Chọn thành viên"></nav>
   <div class="tools">
+    <button id="themeBtn" class="outline" title="Chuyển giao diện Sáng / Tối"><i data-icon="moon"></i><span>Tối</span></button>
     <button id="theoryBtn" class="outline" title="Học lý thuyết HTML & CSS chi tiết"><i data-icon="study"></i><span>Lý thuyết</span></button>
     <button id="catalog" class="ghost" title="Tìm bài học hoặc tệp"><i data-icon="folder"></i><span>Tất cả tệp</span></button>
     <button id="guide" class="outline" title="Hướng dẫn đọc mã"><i data-icon="book"></i><span>Cách đọc</span></button>
@@ -737,7 +834,9 @@ const icons = {
   lines:'M4 5h16M4 10h16M4 15h16M4 20h10',
   back:'M4 10h11q5 0 5 5t-5 5H9M9 5l-5 5 5 5',
   study:'M12 3 2 8l10 5 10-5-10-5ZM6 10.5v5.5c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-5.5M22 10v6',
-  expand2:'M8 10 12 6l4 4M8 14l4 4 4-4'
+  expand2:'M8 10 12 6l4 4M8 14l4 4 4-4',
+  moon:'M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z',
+  sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4'
 };
 function icon(name, cls='') {
   return '<svg aria-hidden="true" class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>';
@@ -2509,6 +2608,25 @@ $('theoryContent').onclick = e => {
     go(jBtn.dataset.jumpLesson);
   }
 };
+
+function setTheme(dark) {
+  document.documentElement.classList.toggle('dark', dark);
+  const btn = $('themeBtn');
+  if (btn) {
+    btn.innerHTML = icon(dark ? 'sun' : 'moon') + '<span>' + (dark ? 'Sáng' : 'Tối') + '</span>';
+    btn.title = dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối';
+    btn.setAttribute('aria-label', btn.title);
+    btn.setAttribute('aria-pressed', String(dark));
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#161a24' : '#991C12');
+  try { localStorage.setItem('mam-study-theme', dark ? 'dark' : 'light'); } catch {}
+}
+$('themeBtn').onclick = () => setTheme(!document.documentElement.classList.contains('dark'));
+try {
+  const savedTheme = localStorage.getItem('mam-study-theme');
+  if (savedTheme === 'dark') setTheme(true);
+} catch {}
 
 loadPage();
 
