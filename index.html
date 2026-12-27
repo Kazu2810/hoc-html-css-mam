@@ -341,10 +341,10 @@ dialog#theory{width:min(1080px,95vw);height:min(88dvh,850px);max-height:92dvh}
   .mob-switch button{height:34px;font-size:12.5px;border-radius:8px;color:#5a5d64;font-weight:600;padding:0 6px}
   .mob-switch button[aria-pressed=true]{background:#fff;color:var(--red);box-shadow:0 1px 3px #00000014}
   body.mob-code .preview{display:none}
-  body.mob-code .editor{height:calc(100dvh - 255px);min-height:390px}
-  body.mob-code .explain-box{height:210px}
+  body.mob-code .editor{height:calc(100dvh - 215px);min-height:420px}
+  body.mob-code .explain-box{height:220px}
   body.mob-preview .editor{display:none}
-  body.mob-preview .preview{height:calc(100dvh - 255px);min-height:390px}
+  body.mob-preview .preview{height:calc(100dvh - 215px);min-height:420px}
   .editor{height:clamp(390px,56dvh,560px)}
   .preview{height:clamp(420px,62dvh,620px)}
   .explain-box{height:185px}
@@ -473,7 +473,6 @@ dialog#theory{width:min(1080px,95vw);height:min(88dvh,850px);max-height:92dvh}
         </div>
       </section>
     </div>
-    <div class="practice"><span class="bulb"><i data-icon="bulb"></i></span><strong>Thử ngay</strong><p id="practice"></p></div>
   </main>
 </div>
 <dialog id="library">
@@ -843,7 +842,6 @@ function loadPage() {
   $('filename').innerHTML=icon('html')+'<span>'+esc(basename(current.file))+'</span>';
   $('filename').title=current.file+' · Chọn tệp khác';
   $('description').innerHTML=formatted(current.explain);
-  $('practice').innerHTML=formatted(current.practice);
   document.title=current.title+' · '+members[current.owner].name+' | Măm! Học HTML & CSS';
   const series=raw?htmlFiles:lessons;
   const idx=series.indexOf(raw?current.file:current);
