@@ -510,6 +510,84 @@ html.dark *{scrollbar-color:#394257 transparent}
   #themeBtn{width:32px;height:32px;padding:0}
   #themeBtn span{display:none!important}
 }
+/* === HỎI CHATGPT & CÁP MÀN HÌNH === */
+#gptBtn{border-color:#b7e4d0;background:#eefaf4;color:#0e7a52;font-weight:600}
+#gptBtn:hover{background:#dcf5e9;border-color:#8fd3b5}
+html.dark #gptBtn{background:#152c25;border-color:#265947;color:#5ee3ae}
+html.dark #gptBtn:hover{background:#1c3b31;border-color:#34785f}
+#exAskGpt{height:24px;padding:0 8px;font-size:11px;border-radius:6px;background:#19352b;border:1px solid #2b624f;color:#6de6b7;gap:5px;margin-right:4px}
+#exAskGpt:hover{background:#21483a;color:#fff}
+#exAskGpt svg{width:13px;height:13px}
+dialog#gptModal{width:min(940px,95vw);height:min(88dvh,840px);max-height:92dvh}
+.gpt-top{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line);flex:none;flex-wrap:wrap}
+.gpt-top h2{font-size:17px;display:flex;align-items:center;gap:8px;margin-right:auto}
+.gpt-top h2 svg{color:#10a37f}
+.gpt-modes{display:flex;background:#f1f1ef;padding:3px;border-radius:9px;gap:2px}
+.gpt-modes button{height:30px;padding:0 11px;font-size:12px;border-radius:7px;color:#5c6068;font-weight:600}
+.gpt-modes button[aria-pressed=true]{background:#fff;color:#0e7a52;box-shadow:0 1px 3px #00000014}
+.gpt-body{flex:1;min-height:0;overflow:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:13px}
+.gpt-cap{background:#f7f8f7;border:1px dashed #cfd4d1;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.gpt-cap-bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.gpt-cap-bar .primary-gpt{background:#10a37f;color:#fff;font-weight:600;height:33px;padding:0 12px;font-size:12.5px}
+.gpt-cap-bar .primary-gpt:hover{background:#0d8a6b}
+.gpt-cap-bar .outline{height:33px;padding:0 10px;font-size:12.5px}
+.gpt-cap-hint{font-size:12px;color:var(--muted);margin-left:auto}
+.gpt-stage{position:relative;display:none;align-self:center;max-width:100%;border-radius:9px;overflow:hidden;border:1px solid #d4d7d5;background:#111;user-select:none;touch-action:none}
+.gpt-stage.has-img{display:inline-block}
+.gpt-stage img{display:block;max-width:100%;max-height:260px;object-fit:contain;pointer-events:none}
+.gpt-stage.cropping{cursor:crosshair}
+.gpt-crop-rect{position:absolute;border:2px solid #10a37f;background:#10a37f2b;box-shadow:0 0 0 9999px #00000066;pointer-events:none;display:none}
+.gpt-img-tools{display:none;align-items:center;flex-wrap:wrap;gap:6px}
+.gpt-img-tools.show{display:flex}
+.gpt-img-tools button{height:28px;padding:0 9px;font-size:11.8px}
+.gpt-ctx-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px;color:#4e5259}
+.gpt-ctx-row label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:500}
+.gpt-ctx-row input[type=checkbox]{accent-color:#10a37f;width:15px;height:15px}
+.gpt-ctx-pill{font:11.5px var(--mono);background:#eef0ee;color:#3d4147;padding:2px 8px;border-radius:6px;border:1px solid #e1e3e0}
+.gpt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.gpt-chips button{height:28px;padding:0 10px;font-size:12px;border-radius:999px;background:#f2f4f3;border:1px solid #dfe3e1;color:#394044}
+.gpt-chips button:hover{background:#e3f5ed;border-color:#9bd7be;color:#0b6845}
+.gpt-input-wrap{display:flex;flex-direction:column;gap:8px}
+#gptPrompt{width:100%;min-height:78px;resize:vertical;border:1px solid #d7dad8;border-radius:10px;padding:10px 12px;font:13.5px/1.55 Vietnam,Arial,sans-serif;background:#fff;color:var(--ink)}
+#gptPrompt:focus{outline:2px solid #10a37f;border-color:#10a37f}
+.gpt-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.gpt-go{background:#10a37f;color:#fff;font-weight:600;height:38px;padding:0 16px;font-size:13.5px}
+.gpt-go:hover{background:#0c8567}
+.gpt-note{font-size:12.2px;color:#5a6068;background:#f4f7f5;border:1px solid #e0e8e3;border-radius:8px;padding:9px 12px;line-height:1.55}
+.gpt-api-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#f7f7f5;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:12.5px}
+.gpt-api-bar input{flex:1;min-width:170px;height:32px;border:1px solid #d6d8d6;border-radius:7px;padding:0 10px;background:#fff;font:12.5px var(--mono)}
+.gpt-api-bar select{height:32px;border:1px solid #d6d8d6;border-radius:7px;padding:0 8px;background:#fff;font:12.5px Vietnam,Arial,sans-serif;color:inherit}
+.gpt-chat-log{flex:1;min-height:150px;max-height:310px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fafbfa}
+.gpt-msg{max-width:92%;padding:9px 12px;border-radius:11px;font-size:13.2px;line-height:1.62;word-break:break-word}
+.gpt-msg.user{align-self:flex-end;background:#e6f6ef;color:#143a2b;border:1px solid #c3e8d7}
+.gpt-msg.bot{align-self:flex-start;background:#fff;color:var(--ink);border:1px solid #e5e7e6}
+.gpt-msg img{display:block;max-width:220px;max-height:120px;border-radius:6px;margin-bottom:6px;border:1px solid #00000018}
+.gpt-msg pre{background:var(--code);color:#e8ecf5;padding:9px 11px;border-radius:7px;overflow:auto;font:12px/1.55 var(--mono);margin:6px 0}
+.gpt-msg code{font:.93em var(--mono)}
+html.dark .gpt-modes{background:#1b202d}
+html.dark .gpt-modes button{color:#9aa5ba}
+html.dark .gpt-modes button[aria-pressed=true]{background:#293247;color:#62e6b2;box-shadow:none}
+html.dark .gpt-cap,html.dark .gpt-api-bar,html.dark .gpt-chat-log{background:#121620;border-color:#2a3245}
+html.dark .gpt-ctx-row{color:#b4bfd4}
+html.dark .gpt-ctx-pill{background:#1e2433;border-color:#2e374b;color:#c7d2e8}
+html.dark .gpt-chips button{background:#1b2130;border-color:#2c354a;color:#c5d0e6}
+html.dark .gpt-chips button:hover{background:#19352c;border-color:#2c6652;color:#73ebb9}
+html.dark #gptPrompt,html.dark .gpt-api-bar input,html.dark .gpt-api-bar select{background:#1a202e;border-color:#303a50;color:#edf1f8}
+html.dark .gpt-note{background:#142320;border-color:#224239;color:#b2d7c9}
+html.dark .gpt-msg.user{background:#163329;color:#d6f7e8;border-color:#255746}
+html.dark .gpt-msg.bot{background:#1b212f;color:#e6ecf7;border-color:#2c3549}
+@media(max-width:760px){
+  #gptBtn{padding:0 9px;height:32px;width:auto}
+  #gptBtn span{display:inline!important;font-size:11.8px}
+  dialog#gptModal{width:100vw;max-width:100vw;height:94dvh;max-height:94dvh;margin:auto 0 0;border-radius:18px 18px 0 0}
+  .gpt-top{padding:11px 14px;gap:8px}
+  .gpt-top h2{font-size:15.5px}
+  .gpt-modes{order:3;width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .gpt-body{padding:12px 14px calc(20px + env(safe-area-inset-bottom,0px))}
+  .gpt-cap-hint{margin-left:0;width:100%}
+  #gptPrompt,.gpt-api-bar input{font-size:16px}
+  #exAskGpt span{display:none}
+}
 </style>
 </head>
 <body>
@@ -518,7 +596,8 @@ html.dark *{scrollbar-color:#394257 transparent}
   <nav id="people" aria-label="Chọn thành viên"></nav>
   <div class="tools">
     <button id="themeBtn" class="outline" title="Chuyển giao diện Sáng / Tối"><i data-icon="moon"></i><span>Tối</span></button>
-    <button id="theoryBtn" class="outline" title="Học lý thuyết HTML & CSS chi tiết"><i data-icon="study"></i><span>Lý thuyết</span></button>
+    <button id="gptBtn" class="outline" title="Cáp màn hình &amp; hỏi ChatGPT"><i data-icon="gpt"></i><span>Hỏi ChatGPT</span></button>
+    <button id="theoryBtn" class="outline" title="Học lý thuyết HTML &amp; CSS chi tiết"><i data-icon="study"></i><span>Lý thuyết</span></button>
     <button id="catalog" class="ghost" title="Tìm bài học hoặc tệp"><i data-icon="folder"></i><span>Tất cả tệp</span></button>
     <button id="guide" class="outline" title="Hướng dẫn đọc mã"><i data-icon="book"></i><span>Cách đọc</span></button>
   </div>
@@ -575,6 +654,7 @@ html.dark *{scrollbar-color:#394257 transparent}
                 <button id="exTabLine" aria-pressed="true" title="Giải thích chi tiết dòng đang chọn"><span>Giải thích dòng</span><span class="ebadge" id="exBadge">—</span></button>
                 <button id="exTabAll" aria-pressed="false" title="Xem giải thích ngắn gọn từng dòng trong đoạn mã"><span>Từng dòng đoạn này</span></button>
               </div>
+              <button id="exAskGpt" title="Cáp màn hình &amp; hỏi ChatGPT về dòng/khối này"><i data-icon="gpt"></i><span>Hỏi GPT</span></button>
               <button class="icon" id="exResize" title="Phóng to / Thu vừa khung giải thích"><i data-icon="expand2"></i></button>
               <button class="icon" id="exToggle" title="Thu gọn / Mở khung giải thích"><i data-icon="down"></i></button>
             </div>
@@ -652,6 +732,75 @@ html.dark *{scrollbar-color:#394257 transparent}
   <div class="theory-shell">
     <nav class="theory-nav" id="theoryNav" aria-label="Mục lục lý thuyết"></nav>
     <div class="theory-content" id="theoryContent"></div>
+  </div>
+</dialog>
+<dialog id="gptModal" aria-label="Hỏi ChatGPT kèm cáp màn hình">
+  <div class="gpt-top">
+    <h2><i data-icon="gpt"></i><span>Hỏi ChatGPT · Cáp màn hình</span></h2>
+    <div class="gpt-modes" role="tablist">
+      <button id="gptModeWeb" aria-pressed="true" title="Miễn phí, mở thẳng ChatGPT Web với ảnh &amp; câu hỏi sẵn">ChatGPT Web (Miễn phí)</button>
+      <button id="gptModeApi" aria-pressed="false" title="Chat trực tiếp trong trang bằng OpenAI API Key">Chat trực tiếp (API)</button>
+    </div>
+    <button data-close class="icon" title="Đóng"><i data-icon="x"></i></button>
+  </div>
+  <div class="gpt-body">
+    <div class="gpt-cap">
+      <div class="gpt-cap-bar">
+        <button id="gptCapBtn" class="primary-gpt" title="Chụp trực tiếp tab/màn hình hiện tại"><i data-icon="cam"></i><span>Cáp màn hình</span></button>
+        <button id="gptFileBtn" class="outline" title="Chọn ảnh màn hình từ máy hoặc điện thoại"><i data-icon="img"></i><span>Chọn ảnh</span></button>
+        <input id="gptFileInput" type="file" accept="image/*" hidden>
+        <span class="gpt-cap-hint">Mẹo: bạn cũng có thể nhấn <code>Ctrl + V</code> để dán ảnh chụp (Win+Shift+S) ngay vào đây!</span>
+      </div>
+      <div class="gpt-stage" id="gptStage">
+        <img id="gptImg" alt="Ảnh màn hình vừa cáp">
+        <div class="gpt-crop-rect" id="gptCropRect"></div>
+      </div>
+      <div class="gpt-img-tools" id="gptImgTools">
+        <button id="gptCropToggle" class="outline" title="Kéo chuột lên ảnh để cắt đúng vùng cần hỏi"><i data-icon="crop"></i><span>Cắt vùng ảnh</span></button>
+        <button id="gptCropReset" class="outline" hidden>Khôi phục ảnh gốc</button>
+        <button id="gptCopyImg" class="outline"><i data-icon="copy"></i><span>Copy ảnh</span></button>
+        <button id="gptDlImg" class="outline">Tải ảnh PNG</button>
+        <button id="gptDelImg" class="outline" style="margin-left:auto">Xóa ảnh</button>
+      </div>
+    </div>
+
+    <div class="gpt-ctx-row">
+      <label><input type="checkbox" id="gptIncludeCode" checked> Tự động kèm đoạn mã đang xem</label>
+      <span class="gpt-ctx-pill" id="gptCtxPill">—</span>
+    </div>
+
+    <div class="gpt-chips" id="gptChips">
+      <button data-q="Giải thích thật dễ hiểu cho người mới: đoạn code HTML/CSS này đang làm gì?">Giải thích cho người mới</button>
+      <button data-q="Phân tích chi tiết tác dụng từng dòng trong đoạn mã này giúp mình.">Phân tích từng dòng</button>
+      <button data-q="Tại sao đoạn CSS này tạo được tương tác mà không cần JavaScript?">Sao chạy không cần JS?</button>
+      <button data-q="Nếu mình muốn sửa giao diện như trong ảnh thì cần chỉnh thuộc tính CSS nào?">Cách sửa theo ảnh</button>
+    </div>
+
+    <div id="gptApiPanel" hidden>
+      <div class="gpt-api-bar">
+        <input id="gptApiKey" type="password" placeholder="Nhập OpenAI API Key (sk-…) — chỉ lưu trên trình duyệt của bạn" autocomplete="off">
+        <select id="gptModel" aria-label="Chọn mô hình GPT">
+          <option value="gpt-4o-mini">gpt-4o-mini (Nhanh · Có Vision)</option>
+          <option value="gpt-4o">gpt-4o (Thông minh · Có Vision)</option>
+        </select>
+        <button id="gptClearChat" class="outline" title="Xóa lịch sử hội thoại">Mới</button>
+      </div>
+      <div class="gpt-chat-log" id="gptChatLog" style="margin-top:10px">
+        <div class="gpt-msg bot">Xin chào! Hãy bấm <b>Cáp màn hình</b> (hoặc dán <code>Ctrl + V</code>), nhập câu hỏi bên dưới — mình sẽ xem ảnh chụp màn hình cùng đoạn code Măm! của bạn để giải đáp trực tiếp ngay tại đây.</div>
+      </div>
+    </div>
+
+    <div class="gpt-input-wrap">
+      <textarea id="gptPrompt" placeholder="Nhập câu hỏi bạn muốn hỏi ChatGPT (ví dụ: 'Thẻ này trong ảnh có tác dụng gì?', 'Sao chữ bị lệch?')…"></textarea>
+      <div class="gpt-actions">
+        <button id="gptSendWeb" class="gpt-go"><i data-icon="gpt"></i><span>Mở ChatGPT Web + Copy ảnh</span></button>
+        <button id="gptCopyAll" class="outline"><i data-icon="copy"></i><span>Copy câu hỏi &amp; mã</span></button>
+        <button id="gptSendApi" class="gpt-go" hidden><i data-icon="right"></i><span>Gửi câu hỏi ngay</span></button>
+      </div>
+      <div class="gpt-note" id="gptWebNote">
+        <b>Cách dùng miễn phí (không cần API Key):</b> Bấm <b>Cáp màn hình</b> → chọn tab hiện tại (hoặc dán <code>Ctrl + V</code> / chọn ảnh trên điện thoại) → bấm <b>Mở ChatGPT Web + Copy ảnh</b>. Khi tab ChatGPT mở ra (đã điền sẵn câu hỏi + đoạn mã), bạn chỉ cần bấm <b>Ctrl + V</b> là ảnh chụp màn hình được dán vào ngay!
+      </div>
+    </div>
   </div>
 </dialog>
 <div role="status" id="notice" hidden></div>
@@ -849,7 +998,11 @@ const icons = {
   study:'M12 3 2 8l10 5 10-5-10-5ZM6 10.5v5.5c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-5.5M22 10v6',
   expand2:'M8 10 12 6l4 4M8 14l4 4 4-4',
   moon:'M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z',
-  sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4'
+  sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4',
+  gpt:'M12 3a4.5 4.5 0 0 1 4.1 2.7 4.5 4.5 0 0 1 4.6 5.6 4.5 4.5 0 0 1-2.5 5.4A4.5 4.5 0 0 1 12 21a4.5 4.5 0 0 1-6.2-4.3 4.5 4.5 0 0 1-2.5-5.4 4.5 4.5 0 0 1 4.6-5.6A4.5 4.5 0 0 1 12 3Zm0 5.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z',
+  cam:'M4 7h3l2-2h6l2 2h3q1 0 1 1v10q0 1-1 1H4q-1 0-1-1V8q0-1 1-1Zm8 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z',
+  img:'M4 5h16q1 0 1 1v12q0 1-1 1H4q-1 0-1-1V6q0-1 1-1Zm0 11 5-5 4 4 3-3 5 4M9 9.5a1 1 0 1 0 0 .1',
+  crop:'M6 2v14q0 2 2 2h14M18 22V8q0-2-2-2H2'
 };
 function icon(name, cls='') {
   return '<svg aria-hidden="true" class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>';
@@ -2783,6 +2936,324 @@ try {
   const savedTheme = localStorage.getItem('mam-study-theme');
   if (savedTheme === 'dark') setTheme(true);
 } catch {}
+
+/* ==========================================================================
+   TÍCH HỢP HỎI CHATGPT & CÁP MÀN HÌNH (WEB MIỄN PHÍ + OPENAI VISION API)
+   ========================================================================== */
+const gptModal = $('gptModal');
+let gptMode = 'web', gptOrigUrl = '', gptCurUrl = '', gptCropping = false, gptHistory = [];
+
+function getGptContextInfo() {
+  const path = paths?.[tab] || '';
+  const lines = allLines[path] || [];
+  let start = 1, end = Math.min(lines.length, 20), label = basename(path);
+  if (codeScope) {
+    start = codeScope.start;
+    end = Math.min(codeScope.end, start + 34);
+    label = basename(path) + ' · ' + codeScope.label + ' (' + codeScope.start + '–' + codeScope.end + ')';
+  } else if (activeExplainLine) {
+    start = Math.max(1, activeExplainLine - 4);
+    end = Math.min(lines.length, activeExplainLine + 12);
+    label = basename(path) + ' · dòng ' + activeExplainLine;
+  }
+  const snippet = [];
+  for (let i = start; i <= end; i++) snippet.push(i + ': ' + (lines[i - 1] || ''));
+  return {
+    label,
+    lang: tab === 'html' ? 'html' : 'css',
+    text: 'Bài học: ' + (current?.title || '') + ' (' + path + ', dòng ' + start + '–' + end + ')\n```' + (tab === 'html' ? 'html' : 'css') + '\n' + snippet.join('\n') + '\n```'
+  };
+}
+
+function setGptImage(dataUrl, isOrig = true) {
+  if (isOrig) gptOrigUrl = dataUrl;
+  gptCurUrl = dataUrl;
+  const has = !!dataUrl;
+  $('gptImg').src = dataUrl || '';
+  $('gptStage').classList.toggle('has-img', has);
+  $('gptImgTools').classList.toggle('show', has);
+  $('gptCropReset').hidden = !has || gptCurUrl === gptOrigUrl;
+  if (!has) { gptCropping = false; $('gptStage').classList.remove('cropping'); $('gptCropToggle').setAttribute('aria-pressed', 'false'); }
+}
+
+function setGptMode(m) {
+  gptMode = m;
+  $('gptModeWeb').setAttribute('aria-pressed', String(m === 'web'));
+  $('gptModeApi').setAttribute('aria-pressed', String(m === 'api'));
+  $('gptApiPanel').hidden = m !== 'api';
+  $('gptSendWeb').hidden = m !== 'web';
+  $('gptCopyAll').hidden = m !== 'web';
+  $('gptWebNote').hidden = m !== 'web';
+  $('gptSendApi').hidden = m !== 'api';
+}
+
+function openGptModal() {
+  const ctx = getGptContextInfo();
+  $('gptCtxPill').textContent = ctx.label;
+  try {
+    const k = localStorage.getItem('mam-gpt-key');
+    if (k && !$('gptApiKey').value) $('gptApiKey').value = k;
+    const mod = localStorage.getItem('mam-gpt-model');
+    if (mod) $('gptModel').value = mod;
+  } catch {}
+  if (!gptModal.open) gptModal.showModal();
+  $('gptPrompt').focus();
+}
+
+$('gptBtn').onclick = openGptModal;
+$('exAskGpt').onclick = openGptModal;
+$('gptModeWeb').onclick = () => setGptMode('web');
+$('gptModeApi').onclick = () => setGptMode('api');
+$('gptChips').onclick = e => {
+  const b = e.target.closest('[data-q]');
+  if (!b) return;
+  $('gptPrompt').value = b.dataset.q;
+  $('gptPrompt').focus();
+};
+
+async function copyGptImage(silent = false) {
+  if (!gptCurUrl) return false;
+  try {
+    const res = await fetch(gptCurUrl);
+    const blob = await res.blob();
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+    if (!silent) notice('Đã copy ảnh màn hình! Sang ChatGPT bấm Ctrl + V để dán.');
+    return true;
+  } catch {
+    if (!silent) notice('Trình duyệt không hỗ trợ copy ảnh trực tiếp — hãy bấm "Tải ảnh PNG" để gửi.');
+    return false;
+  }
+}
+
+async function captureScreenForGpt() {
+  if (!navigator.mediaDevices?.getDisplayMedia) {
+    notice('Trên điện thoại hãy chọn ảnh vừa chụp màn hình từ thư viện nhé!');
+    $('gptFileInput').click();
+    return;
+  }
+  const wasOpen = gptModal.open;
+  if (wasOpen) gptModal.close();
+  await new Promise(r => setTimeout(r, 140));
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({
+      video: { displaySurface: 'browser' },
+      audio: false,
+      preferCurrentTab: true,
+      selfBrowserSurface: 'include'
+    });
+    const video = document.createElement('video');
+    video.srcObject = stream;
+    video.muted = true;
+    await new Promise(resolve => { video.onloadedmetadata = resolve; });
+    await video.play();
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const w = video.videoWidth || window.innerWidth, h = video.videoHeight || window.innerHeight;
+    const scale = Math.min(1, 1600 / Math.max(w, h));
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(w * scale);
+    cv.height = Math.round(h * scale);
+    cv.getContext('2d').drawImage(video, 0, 0, cv.width, cv.height);
+    stream.getTracks().forEach(t => t.stop());
+    const dataUrl = cv.toDataURL('image/png');
+    setGptImage(dataUrl, true);
+    if (wasOpen && !gptModal.open) gptModal.showModal();
+    const copied = await copyGptImage(true);
+    notice(copied ? 'Đã cáp màn hình & copy sẵn ảnh! Bạn có thể cắt vùng hoặc mở ChatGPT ngay.' : 'Đã cáp màn hình xong!');
+  } catch (err) {
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    if (wasOpen && !gptModal.open) gptModal.showModal();
+    if (err?.name !== 'AbortError' && err?.name !== 'NotAllowedError') {
+      notice('Không cáp được tự động — hãy dùng Win+Shift+S rồi bấm Ctrl + V để dán ảnh.');
+    }
+  }
+}
+
+$('gptCapBtn').onclick = captureScreenForGpt;
+$('gptFileBtn').onclick = () => $('gptFileInput').click();
+$('gptFileInput').onchange = e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => { setGptImage(rd.result, true); notice('Đã tải ảnh màn hình lên!'); };
+  rd.readAsDataURL(file);
+  e.target.value = '';
+};
+
+document.addEventListener('paste', e => {
+  if (!gptModal.open) return;
+  const items = e.clipboardData?.items || [];
+  for (const it of items) {
+    if (it.type.startsWith('image/')) {
+      e.preventDefault();
+      const rd = new FileReader();
+      rd.onload = () => { setGptImage(rd.result, true); notice('Đã dán ảnh chụp màn hình từ Clipboard!'); };
+      rd.readAsDataURL(it.getAsFile());
+      return;
+    }
+  }
+});
+
+// Kéo chuột để cắt vùng ảnh (Crop)
+$('gptCropToggle').onclick = () => {
+  gptCropping = !gptCropping;
+  $('gptStage').classList.toggle('cropping', gptCropping);
+  $('gptCropToggle').setAttribute('aria-pressed', String(gptCropping));
+  if (gptCropping) notice('Kéo chuột trực tiếp lên ảnh để cắt đúng vùng muốn hỏi.');
+};
+$('gptCropReset').onclick = () => { if (gptOrigUrl) setGptImage(gptOrigUrl, true); };
+$('gptCopyImg').onclick = () => copyGptImage(false);
+$('gptDlImg').onclick = () => {
+  if (!gptCurUrl) return;
+  const a = document.createElement('a');
+  a.href = gptCurUrl;
+  a.download = 'mam-hoi-chatgpt.png';
+  a.click();
+};
+$('gptDelImg').onclick = () => setGptImage('', true);
+
+$('gptStage').onpointerdown = e => {
+  if (!gptCropping || !gptCurUrl) return;
+  e.preventDefault();
+  const stage = $('gptStage'), img = $('gptImg'), rectEl = $('gptCropRect');
+  const box = img.getBoundingClientRect();
+  const sx = Math.max(0, Math.min(box.width, e.clientX - box.left));
+  const sy = Math.max(0, Math.min(box.height, e.clientY - box.top));
+  let ex = sx, ey = sy;
+  rectEl.style.display = 'block';
+  const drawBox = () => {
+    const x = Math.min(sx, ex), y = Math.min(sy, ey), w = Math.abs(ex - sx), h = Math.abs(ey - sy);
+    rectEl.style.left = x + 'px'; rectEl.style.top = y + 'px';
+    rectEl.style.width = w + 'px'; rectEl.style.height = h + 'px';
+  };
+  drawBox();
+  stage.setPointerCapture(e.pointerId);
+  const onMove = ev => {
+    ex = Math.max(0, Math.min(box.width, ev.clientX - box.left));
+    ey = Math.max(0, Math.min(box.height, ev.clientY - box.top));
+    drawBox();
+  };
+  const onUp = () => {
+    stage.removeEventListener('pointermove', onMove);
+    stage.removeEventListener('pointerup', onUp);
+    stage.removeEventListener('pointercancel', onUp);
+    rectEl.style.display = 'none';
+    const x = Math.min(sx, ex), y = Math.min(sy, ey), w = Math.abs(ex - sx), h = Math.abs(ey - sy);
+    if (w < 16 || h < 16) return;
+    const rx = img.naturalWidth / box.width, ry = img.naturalHeight / box.height;
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(w * rx); cv.height = Math.round(h * ry);
+    cv.getContext('2d').drawImage(img, Math.round(x * rx), Math.round(y * ry), cv.width, cv.height, 0, 0, cv.width, cv.height);
+    setGptImage(cv.toDataURL('image/png'), false);
+    gptCropping = false;
+    stage.classList.remove('cropping');
+    $('gptCropToggle').setAttribute('aria-pressed', 'false');
+    copyGptImage(true);
+    notice('Đã cắt đúng vùng ảnh & copy sẵn vào Clipboard!');
+  };
+  stage.addEventListener('pointermove', onMove);
+  stage.addEventListener('pointerup', onUp);
+  stage.addEventListener('pointercancel', onUp);
+};
+
+function buildGptFullPrompt() {
+  const q = $('gptPrompt').value.trim() || 'Giải thích thật dễ hiểu cho người mới học HTML/CSS về ảnh và đoạn mã này giúp mình.';
+  if (!$('gptIncludeCode').checked) return q;
+  const ctx = getGptContextInfo();
+  return q + '\n\n' + ctx.text;
+}
+
+$('gptSendWeb').onclick = async () => {
+  const fullText = buildGptFullPrompt();
+  let copiedImg = false;
+  if (gptCurUrl) copiedImg = await copyGptImage(true);
+  const url = 'https://chatgpt.com/?q=' + encodeURIComponent(fullText.slice(0, 2400));
+  window.open(url, '_blank', 'noopener');
+  if (gptCurUrl) {
+    notice(copiedImg ? 'Đã mở ChatGPT & copy sẵn ảnh — sang tab mới bấm Ctrl + V để dán ảnh!' : 'Đã mở ChatGPT! Hãy tải ảnh PNG rồi đính kèm vào ô chat nhé.');
+  } else {
+    notice('Đã mở ChatGPT kèm sẵn câu hỏi và đoạn mã!');
+  }
+};
+
+$('gptCopyAll').onclick = async () => {
+  const txt = buildGptFullPrompt();
+  try { await navigator.clipboard.writeText(txt); notice('Đã sao chép câu hỏi + đoạn mã!'); }
+  catch { notice('Không copy tự động được — hãy bôi đen và Ctrl + C.'); }
+};
+
+// Mode 2: Chat trực tiếp với OpenAI Vision API
+$('gptApiKey').onchange = () => { try { localStorage.setItem('mam-gpt-key', $('gptApiKey').value.trim()); } catch {} };
+$('gptModel').onchange = () => { try { localStorage.setItem('mam-gpt-model', $('gptModel').value); } catch {} };
+$('gptClearChat').onclick = () => {
+  gptHistory = [];
+  $('gptChatLog').innerHTML = '<div class="gpt-msg bot">Đã làm mới cuộc trò chuyện. Bạn có thể cáp màn hình và hỏi tiếp!</div>';
+};
+
+function formatGptMd(md) {
+  const blocks = String(md).split(/(```[\s\S]*?```)/g);
+  return blocks.map(b => {
+    if (b.startsWith('```') && b.endsWith('```')) {
+      const code = b.replace(/^```[\w-]*\n?/, '').replace(/```$/, '');
+      return '<pre>' + esc(code) + '</pre>';
+    }
+    return esc(b)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\n/g, '<br>');
+  }).join('');
+}
+
+function appendGptMsg(role, html) {
+  const div = document.createElement('div');
+  div.className = 'gpt-msg ' + role;
+  div.innerHTML = html;
+  $('gptChatLog').append(div);
+  $('gptChatLog').scrollTop = $('gptChatLog').scrollHeight;
+  return div;
+}
+
+$('gptSendApi').onclick = async () => {
+  const key = $('gptApiKey').value.trim();
+  if (!key) { notice('Hãy nhập OpenAI API Key (sk-…) hoặc chuyển sang tab "ChatGPT Web (Miễn phí)".'); $('gptApiKey').focus(); return; }
+  try { localStorage.setItem('mam-gpt-key', key); } catch {}
+  const q = $('gptPrompt').value.trim() || 'Giải thích giúp mình ảnh màn hình và đoạn code này.';
+  const textToSend = buildGptFullPrompt();
+  const imgData = gptCurUrl;
+  appendGptMsg('user', (imgData ? '<img src="' + imgData + '" alt="Ảnh đính kèm">' : '') + esc(q));
+  $('gptPrompt').value = '';
+
+  const userContent = [{ type: 'text', text: textToSend }];
+  if (imgData) userContent.push({ type: 'image_url', image_url: { url: imgData } });
+  gptHistory.push({ role: 'user', content: userContent });
+
+  const botEl = appendGptMsg('bot', '<i>Đang hỏi ChatGPT…</i>');
+  $('gptSendApi').disabled = true;
+  try {
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+      body: JSON.stringify({
+        model: $('gptModel').value || 'gpt-4o-mini',
+        messages: [
+          { role: 'system', content: 'Bạn là gia sư HTML & CSS thân thiện, giải thích bằng tiếng Việt ngắn gọn, dễ hiểu cho sinh viên đang học dự án web tĩnh Măm!.' },
+          ...gptHistory.slice(-8)
+        ]
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data?.error?.message || ('HTTP ' + res.status));
+    const reply = data.choices?.[0]?.message?.content || '(Không có phản hồi)';
+    gptHistory.push({ role: 'assistant', content: reply });
+    botEl.innerHTML = formatGptMd(reply);
+    $('gptChatLog').scrollTop = $('gptChatLog').scrollHeight;
+  } catch (err) {
+    botEl.innerHTML = '<span style="color:var(--red)"><b>Lỗi gọi API:</b> ' + esc(err.message) + '</span>';
+    gptHistory.pop();
+  } finally {
+    $('gptSendApi').disabled = false;
+  }
+};
 
 loadPage();
 
