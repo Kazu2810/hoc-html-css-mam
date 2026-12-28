@@ -104,6 +104,10 @@ section{flex:1;min-width:0;display:flex;flex-direction:column;border-radius:14px
 #codepath svg{width:15px}
 #scope{margin-left:auto;gap:6px;font-size:11.5px;color:#d2d7e5;height:26px;padding:0 8px;border-radius:5px;background:#303644}
 #scope svg{width:14px}
+#focusBadge{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border-radius:999px;background:#273a59;border:1px solid #4c7cc7;color:#b8d6ff;font:500 11.5px var(--mono);cursor:pointer;max-width:44%;overflow:hidden}
+#focusBadge span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#focusBadge:hover{background:#324a72;color:#fff}
+#focusBadge svg{width:12px;height:12px;flex:none}
 #inspect{font-weight:500;font-size:12px;height:28px;border-radius:6px;padding:0 8px;color:#555a60;margin-left:-6px;gap:7px;border:1px solid transparent;transition:all .15s}
 #inspect svg{width:16px}
 #inspect[aria-pressed=true]{background:#dceaff;color:#1e4fa3;border-color:#5a9cf8;font-weight:600;box-shadow:0 0 0 2px #dceaff88}
@@ -116,7 +120,7 @@ section{flex:1;min-width:0;display:flex;flex-direction:column;border-radius:14px
 #selected:not(:empty)+#width{display:none}
 .source{overflow:auto;flex:1;scrollbar-color:#454b5b transparent;padding:12px 0 32px;min-height:0;background:var(--code);font:14px/1.65 var(--mono);tab-size:2}
 .source ::selection{background:#4c5c79;color:white}
-.line{display:flex;align-items:baseline;padding:0 10px 0 0;color:#e6eaf3;border-left:3px solid transparent}
+.line{display:flex;align-items:baseline;padding:0 10px 0 0;color:#e6eaf3;border-left:3px solid transparent;transition:opacity .18s ease,background .14s ease}
 .line[data-n]:hover{background:#ffffff09;cursor:pointer}
 .line:before{content:attr(data-n);display:block;width:47px;flex:none;text-align:right;padding-right:16px;box-sizing:border-box;color:#818b9f;font-size:12px;user-select:none}
 .line>span{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -127,6 +131,14 @@ section{flex:1;min-width:0;display:flex;flex-direction:column;border-radius:14px
 .line.current{background:#2c3e57;border-left-color:#86bafe}
 .line.skipped{margin:6px 0;background:#222835;color:#8894a7;font-size:11px;user-select:none}
 .line.skipped:before{content:"···"}
+.source.has-scope .line:not(.in-scope){opacity:.2}
+.source.has-scope .line:not(.in-scope):hover{opacity:.68}
+.source.has-scope .line.in-scope{opacity:1;background:#ffffff07}
+.source.has-scope .line.in-scope:not(.current):not(.key){border-left-color:#4b79c2}
+.source.has-scope .line.in-scope.current{background:#2c3e57}
+.source.has-scope .line.in-scope.key{background:#f699671a}
+.source.has-scope .line.scope-start{box-shadow:inset 0 1px 0 #6aa3ff66}
+.source.has-scope .line.scope-end{box-shadow:inset 0 -1px 0 #6aa3ff66}
 .tag{color:#fc8999}.attr{color:#ffc889}.str{color:#a6dbaf}.punct{color:#9eaac1}.comment{color:#929db0;font-style:italic}
 .selector{color:#ffc889}.prop{color:#92cfff}.value{color:#c8afff}
 #finder{padding:6px 10px;gap:4px;background:#252c39;color:#bec9dc;font-size:12px}
@@ -544,6 +556,7 @@ html.dark *{scrollbar-color:#394257 transparent}
         </div>
         <div class="subbar">
           <span id="codepath"></span>
+          <button id="focusBadge" hidden title="Đang làm nổi khối mã này — bấm để tắt chế độ tối nền"></button>
           <button id="scope" title="Đổi giữa trích đoạn và cả tệp"></button>
         </div>
         <form id="finder" hidden>
@@ -960,7 +973,7 @@ function loadPage() {
   }
   paths={html:current.file,css:files[current.file].includes(members[current.owner].folder+'.css')?cssOf(current.owner):null,common,font};
   tab=paths[start]?start:'html';full=!!raw;
-  selected=null; $('mobPickBar')?.classList.remove('show'); stopFind(); closeMenu(); renderNav();
+  selected=null; codeScope=null; $('mobPickBar')?.classList.remove('show'); stopFind(); closeMenu(); renderNav();
   $('title').textContent=current.title;
   $('filename').innerHTML=icon('html')+'<span>'+esc(basename(current.file))+'</span>';
   $('filename').title=current.file+' · Chọn tệp khác';
@@ -1045,11 +1058,12 @@ function renderCode(target) {
   const html=[];
   let last;
   for(const n of lineSet){
-    if(last!==undefined&&n!==last+1)html.push('<div class="line skipped"><span>'+(n>last?'':'Dòng '+n)+'</span></div>');
-    html.push('<div class="line'+(marks.has(n)?' key':'')+'" data-n="'+n+'" title="Dòng '+n+' · Bấm để xem giải thích & định vị"><span>'+sourceText(lines[n-1]||'')+'</span></div>');
+    if(last!==undefined&&n!==last+1)html.push('<div class="line skipped" data-between="'+last+'-'+n+'"><span>'+(n>last?'':'Dòng '+n)+'</span></div>');
+    html.push('<div class="line'+(marks.has(n)?' key':'')+'" data-n="'+n+'" title="Dòng '+n+' · Bấm để xem giải thích &amp; làm nổi khối"><span>'+sourceText(lines[n-1]||'')+'</span></div>');
     last=n;
   }
   source.innerHTML=html.join('');source.scrollTop=0;
+  applyCodeScope();
   const defaultLine=target || (marks.size?[...marks][0]:lineSet.find(n=>(lines[n-1]||'').trim())||lineSet[0]);
   if(target)focusLine(target);
   else if(full&&marks.size)focusLine([...marks][0]);
@@ -1064,7 +1078,7 @@ $('tabs').onclick=e=>{
   const t=e.target.closest('[data-tab]')?.dataset.tab;
   if(!t)return;
   if(!$('finder').hidden)full=beforeSearch;
-  stopFind();tab=t;renderCode();
+  stopFind();codeScope=null;tab=t;renderCode();
   if(selected&&t!=='html'&&t!=='font'&&!selected[t])notice('Không có quy tắc trực tiếp ở tệp này. Hãy thử tab CSS khác.');
 };
 function dropSelection() {
@@ -1181,11 +1195,152 @@ function inspectElement(el) {
     if(!picking)document.querySelector('.editor').scrollIntoView({block:'nearest'});
   }
 }
+let codeScope=null;
+const VOID_HTML_TAGS=new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
+function findBlockRange(lines, n, tabType){
+  const raw=lines[n-1]||'';
+  const trimmed=raw.trim();
+  if(!trimmed)return null;
+  if(tabType==='html'){
+    const stripC=s=>s.replace(/<!--[\s\S]*?-->/g,'');
+    const cleanLine=stripC(trimmed);
+    // 1. Thẻ đóng đứng riêng (vd: </head>, </div>)
+    const closeOnly=cleanLine.match(/^<\/([a-zA-Z][\w-]*)\s*>$/);
+    if(closeOnly){
+      const tag=closeOnly[1].toLowerCase();
+      const open=findHtmlOpenTag(lines, n, tag);
+      if(open && open.line<n)return {start:open.line,end:n,label:'<'+tag+'>'};
+      return null;
+    }
+    // 2. Thẻ mở khối nhiều dòng (vd: <head>, <header>, <section>, <div>...)
+    const openRe=/<(\/?)([a-zA-Z][\w-]*)(?=[\s>/]|$)[^>]*>/g;
+    const stack=[];
+    for(const m of cleanLine.matchAll(openRe)){
+      const isClose=m[1]==='/', tag=m[2].toLowerCase();
+      if(VOID_HTML_TAGS.has(tag))continue;
+      if(!isClose)stack.push(tag);
+      else{
+        const idx=stack.lastIndexOf(tag);
+        if(idx>=0)stack.splice(idx,1);
+      }
+    }
+    if(!stack.length)return null;
+    const targetTag=stack[0];
+    const tagRe=new RegExp('<(\\/?)'+targetTag+'(?=[\\s>/]|$)[^>]*>','gi');
+    let depth=0;
+    for(let i=n-1;i<lines.length;i++){
+      const s=stripC(lines[i]);
+      for(const m of s.matchAll(tagRe)){
+        if(m[1]==='/')depth--;
+        else depth++;
+        if(depth===0 && i>=n-1){
+          return i>n-1 ? {start:n,end:i+1,label:'<'+targetTag+'>'} : null;
+        }
+      }
+    }
+    return null;
+  }
+  // CSS: làm nổi khối selector { ... } hoặc @media { ... }
+  const stripCss=s=>s.replace(/\/\*.*?\*\//g,'');
+  const cl=stripCss(trimmed);
+  if(cl==='}'){
+    let depth=0, openIdx=-1;
+    for(let i=n-1;i>=0;i--){
+      const s=stripCss(lines[i]);
+      for(let j=s.length-1;j>=0;j--){
+        if(s[j]==='}')depth++;
+        else if(s[j]==='{'){
+          depth--;
+          if(depth===0){openIdx=i;break}
+        }
+      }
+      if(openIdx>=0)break;
+    }
+    if(openIdx>=0 && openIdx<n-1){
+      let startIdx=openIdx;
+      while(startIdx>0){
+        const prev=stripCss(lines[startIdx-1]).trim();
+        if(!prev||prev.includes('{')||prev.includes('}')||prev.includes(';'))break;
+        startIdx--;
+      }
+      const lbl=stripCss(lines[startIdx]).replace(/\{.*$/,'').trim().slice(0,28);
+      return {start:startIdx+1,end:n,label:lbl||'CSS'};
+    }
+    return null;
+  }
+  // Tìm dòng mở { nếu bấm vào dòng bộ chọn / @media / @font-face
+  let openIdx=-1;
+  if(cl.includes('{') && !cl.includes('}')) openIdx=n-1;
+  else if(!cl.includes(':') && !cl.includes(';') && !cl.includes('}') && !cl.startsWith('@import')){
+    for(let i=n;i<Math.min(lines.length,n+8);i++){
+      const nxt=stripCss(lines[i]).trim();
+      if(!nxt||nxt.includes('}')||nxt.includes(';'))break;
+      if(nxt.includes('{')){openIdx=i;break}
+    }
+  }
+  if(openIdx>=0){
+    let startIdx=openIdx;
+    while(startIdx>0){
+      const prev=stripCss(lines[startIdx-1]).trim();
+      if(!prev||prev.includes('{')||prev.includes('}')||prev.includes(';'))break;
+      startIdx--;
+    }
+    let depth=0, endIdx=-1;
+    for(let i=openIdx;i<lines.length;i++){
+      const s=stripCss(lines[i]);
+      for(const ch of s){
+        if(ch==='{')depth++;
+        else if(ch==='}'){
+          depth--;
+          if(depth===0){endIdx=i;break}
+        }
+      }
+      if(endIdx>=0)break;
+    }
+    if(endIdx>startIdx){
+      const lbl=stripCss(lines[startIdx]).replace(/\{.*$/,'').trim().slice(0,28);
+      return {start:startIdx+1,end:endIdx+1,label:lbl||'CSS'};
+    }
+  }
+  return null;
+}
+function applyCodeScope(){
+  const badge=$('focusBadge');
+  source.classList.toggle('has-scope',!!codeScope);
+  for(const el of source.children){
+    el.classList.remove('in-scope','scope-start','scope-end');
+    if(!codeScope)continue;
+    if(el.dataset.n){
+      const ln=+el.dataset.n;
+      if(ln>=codeScope.start && ln<=codeScope.end){
+        el.classList.add('in-scope');
+        if(ln===codeScope.start)el.classList.add('scope-start');
+        if(ln===codeScope.end)el.classList.add('scope-end');
+      }
+    }else if(el.dataset.between){
+      const [a,b]=el.dataset.between.split('-').map(Number);
+      if(a>=codeScope.start && b<=codeScope.end)el.classList.add('in-scope');
+    }
+  }
+  if(codeScope){
+    badge.hidden=false;
+    badge.innerHTML='<span>'+esc(codeScope.label)+' · '+codeScope.start+'–'+codeScope.end+'</span>'+icon('x');
+  }else badge.hidden=true;
+}
+$('focusBadge').onclick=()=>{codeScope=null;applyCodeScope()};
 source.onclick=e=>{
   const row=e.target.closest('[data-n]'),doc=web.contentDocument;
   if(!row||!doc)return;
   const n=+row.dataset.n;
   source.querySelector('.current')?.classList.remove('current');row.classList.add('current');
+  const blk=findBlockRange(allLines[paths[tab]], n, tab);
+  if(blk){
+    if(codeScope && codeScope.start===blk.start && codeScope.end===blk.end && (n===blk.start || n===blk.end)) codeScope=null;
+    else codeScope=blk;
+  }else if(codeScope && (n<codeScope.start || n>codeScope.end)){
+    codeScope=null;
+  }
+  applyCodeScope();
   showLineExplanation(n);
   let el;
   if(tab==='html'){
@@ -1419,6 +1574,7 @@ function keys(e){
     if(document.body.classList.contains('big'))zoom();
     else if(document.body.classList.contains('big-code'))zoomCode();
     else if(!$('finder').hidden)findClose();
+    else if(codeScope){codeScope=null;applyCodeScope()}
     else if(selected){dropSelection();full=!current.html;renderCode()}
     else closeMenu();
   }else if(e.ctrlKey&&e.key.toLowerCase()==='f'&&!document.body.classList.contains('big')){
